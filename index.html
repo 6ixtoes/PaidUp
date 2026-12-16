@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PaidUp: know who owes you</title>
-<meta name="description" content="PaidUp is an application for shops, traders and wholesalers. See who owes you, know who repays on time before you give credit, set up instalments and send polite WhatsApp reminders. Join the waitlist.">
+<meta name="description" content="PaidUp is an application for shops, traders and wholesalers. See who owes you, see each customer’s payment record, set up instalments and send polite WhatsApp reminders. Join the waitlist.">
 <meta name="theme-color" content="#0b3d2e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -43,7 +43,7 @@
 <section class="hero"><div class="w">
   <div>
     <h1>Know who owes you. Get paid without the awkward talk.</h1>
-    <p>PaidUp is an application for shops, traders and wholesalers. It shows every customer’s balance, tells you who repays on time before you give credit, lets customers pay at once or in instalments, sends a polite WhatsApp reminder before each payment is due, and warns you before stock runs out. Works offline, and your data stays private.</p>
+    <p>PaidUp is an application for shops, traders and wholesalers. It shows every customer’s balance, shows who pays on time, lets customers pay at once or in instalments, sends a polite WhatsApp reminder before each payment is due, and warns you before stock runs out. Works offline, and your data stays private.</p>
     <div class="ctas">
       <a class="btn btn-main js-wait" href="#join">Join the waitlist</a>
       <a class="btn btn-line js-call" href="https://cal.com/greamhq/business-check">Book a 15-min call</a>
@@ -57,7 +57,7 @@
       <div class="row"><span>Chinedu (barber)</span><span class="late">₦62,000 · 3 wks</span></div>
       <div class="row"><span>Alhaji Musa</span><span>₦38,500</span></div>
       <div class="row"><span>Blessing</span><span>₦41,000</span></div>
-      <div class="row hl"><span>Before new credit to Chinedu</span><span class="late">Pays late · limit ₦20,000</span></div>
+      <div class="row hl"><span>Chinedu’s payment record</span><span class="late">Usually pays late</span></div>
       <div class="row"><span>Blessing · plan 2 of 4 paid</span><span>Next ₦10,250 Fri</span></div>
       <div class="wa"><b>Reminder ready to send on WhatsApp</b>Good afternoon Chinedu, this is a friendly reminder from Bola Stores. Your balance is ₦62,000. Thank you for your custom.</div>
       <div class="cap">Example screen with sample names</div>
@@ -67,17 +67,17 @@
 
 <section class="pain"><div class="w">
   <h2>Money that sits with customers is money your business is losing.</h2>
-  <p class="lead">The notebook gets messy, a page goes missing, credit goes to someone who never pays it back, and asking a regular customer to pay feels rude. So the money stays out. PaidUp keeps the record straight, shows you who is safe to give credit to, and does the asking politely for you.</p>
+  <p class="lead">The notebook gets messy, a page goes missing, goods go to someone who never pays for them, and asking a regular customer to pay feels rude. So the money stays out. PaidUp keeps the record straight, shows you who pays on time, and does the asking politely for you.</p>
 </div></section>
 
 <section aria-labelledby="feat-h"><div class="w">
   <h2 id="feat-h">Everything a busy business needs, nothing it doesn’t.</h2>
   <div class="grid">
     <div class="card"><h3>Who owes you, at a glance</h3><p>Every customer’s running balance and your total owed on the home screen.</p></div>
-    <div class="card"><h3>Know who to give credit to</h3><p>Each customer’s repayment record and a suggested credit limit, before you hand over goods on credit.</p></div>
+    <div class="card"><h3>Know who pays on time</h3><p>Each customer’s payment record: how often they pay late and what they still owe.</p></div>
     <div class="card"><h3>Pay at once or in instalments</h3><p>Agree a payment plan with your customer: one payment by a date, or weekly or monthly instalments. PaidUp tracks every payment.</p></div>
     <div class="card"><h3>Polite WhatsApp reminders</h3><p>PaidUp writes a friendly reminder before each payment is due, in your customer’s language. You tap send.</p></div>
-    <div class="card"><h3>Say it, it’s recorded</h3><p>Type or speak “sold 3 bags of rice to Mama Ade on credit, 45k” and confirm.</p></div>
+    <div class="card"><h3>Say it, it’s recorded</h3><p>Type or speak “sold 3 bags of rice to Mama Ade, 45k, she pays Friday” and confirm.</p></div>
     <div class="card"><h3>Stock alerts and daily summary</h3><p>See what’s running low, today’s sales and money owed in one view.</p></div>
     <div class="card"><h3>Works offline</h3><p>Record sales with no data. It syncs when you’re back online.</p></div>
   </div>
@@ -93,8 +93,8 @@
   <ol class="steps">
     <li><h3>1. Join the waitlist</h3><p>Leave your name, business and WhatsApp number. It takes a minute.</p></li>
     <li><h3>2. We set you up</h3><p>We help you move your existing records into PaidUp.</p></li>
-    <li><h3>3. Record as you sell</h3><p>Sales, credit and payments in seconds, by tap or voice.</p></li>
-    <li><h3>4. Get paid</h3><p>Give credit with confidence, send reminders and watch your money owed come down.</p></li>
+    <li><h3>3. Record as you sell</h3><p>Sales, money owed and payments in seconds, by tap or voice.</p></li>
+    <li><h3>4. Get paid</h3><p>Send reminders, see who pays on time and watch your money owed come down.</p></li>
   </ol>
 </div></section>
 
@@ -123,23 +123,16 @@
       <label>WhatsApp number <span class="hint">with country code</span><input name="whatsapp" type="tel" placeholder="+234 803 000 0000" autocomplete="tel" inputmode="tel" required pattern="\+?[0-9 ()-]{7,20}" maxlength="20"></label>
       <label>Email <span class="hint">optional</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
       <fieldset class="span2">
-        <legend>Do customers buy from you on credit?</legend>
+        <legend>Biggest problem today</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="sells_on_credit" value="Yes" required> Yes</label>
-          <label class="opt"><input type="radio" name="sells_on_credit" value="No"> No</label>
+          <label class="opt"><input type="radio" name="biggest_problem" value="Collecting money owed" required> Collecting money owed</label>
+          <label class="opt"><input type="radio" name="biggest_problem" value="Knowing who pays on time"> Knowing who pays on time</label>
+          <label class="opt"><input type="radio" name="biggest_problem" value="Tracking part-payments"> Tracking part-payments</label>
+          <label class="opt"><input type="radio" name="biggest_problem" value="Running out of stock"> Running out of stock</label>
+          <label class="opt"><input type="radio" name="biggest_problem" value="Keeping records"> Keeping records</label>
         </div>
       </fieldset>
     </div>
-    <fieldset>
-      <legend>Biggest problem today</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="biggest_problem" value="Collecting money owed" required> Collecting money owed</label>
-        <label class="opt"><input type="radio" name="biggest_problem" value="Knowing who to give credit to"> Knowing who to give credit to</label>
-        <label class="opt"><input type="radio" name="biggest_problem" value="Tracking part-payments"> Tracking part-payments</label>
-        <label class="opt"><input type="radio" name="biggest_problem" value="Running out of stock"> Running out of stock</label>
-        <label class="opt"><input type="radio" name="biggest_problem" value="Keeping records"> Keeping records</label>
-      </div>
-    </fieldset>
     <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that PaidUp may contact me about the waitlist by WhatsApp, phone or email. PaidUp will use my details only for this, never sell or share them, and delete them if I ask. See the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
     <input type="hidden" name="source">
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -158,8 +151,8 @@
   <h2 id="faq-h">Questions</h2>
   <div class="faq-list">
     <details><summary>What do I need to use it?</summary><p>Any smartphone with a browser. No app store download needed.</p></details>
-    <details><summary>How does the credit check work?</summary><p>PaidUp looks only at your own records: how each customer has paid you before, how late, and what they still owe. It shows a simple rating and a suggested limit. You always decide.</p></details>
-    <details><summary>How do instalments work?</summary><p>When you sell on credit, you and your customer choose: pay once by a set date, or in instalments. PaidUp records the plan, reminds the customer before each due date, and updates the balance as they pay. You set the terms. PaidUp does not lend money or charge interest.</p></details>
+    <details><summary>How does the payment record work?</summary><p>PaidUp looks only at your own records: how each customer has paid you before, how late, and what they still owe. It shows this as a simple rating. You always decide.</p></details>
+    <details><summary>How do instalments work?</summary><p>When a customer doesn’t pay in full on the day, you and your customer choose: pay once by a set date, or in instalments. PaidUp records the plan, reminds the customer before each due date, and updates the balance as they pay. You set the terms. PaidUp does not lend money or charge interest.</p></details>
     <details><summary>Is my data safe?</summary><p>Yes. Your records are encrypted, separated from every other business, backed up daily and never sold or shared. You can export or delete your data at any time.</p></details>
     <details><summary>Does it work in my country?</summary><p>PaidUp is built for any country and currency. Join the waitlist from anywhere and tell us where you are.</p></details>
     <details><summary>What if I lose my phone?</summary><p>Your records are backed up every day. Log in on a new phone and everything is there.</p></details>

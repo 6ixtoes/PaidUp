@@ -110,7 +110,7 @@ footer nav{display:flex;gap:18px}
 
 /* Waitlist sign-up form (join section) */
 .signup,.thanks{background:#fff;color:var(--ink);text-align:left;max-width:960px;margin:0 auto;border-radius:20px;padding:32px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;align-items:end}
+.f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;align-items:start}
 .f-grid .full{grid-column:1/-1}
 .signup label{display:block;font-weight:600;font-size:15px}
 .hint{font-weight:400;color:var(--mut);font-size:13px}
