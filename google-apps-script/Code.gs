@@ -17,13 +17,12 @@ const COLUMNS = [
   ["city", "City"],
   ["whatsapp", "WhatsApp"],
   ["email", "Email"],
-  ["sells_on_credit", "Sells on credit"],
   ["biggest_problem", "Biggest problem"],
   ["consent", "Consent given"],
   ["source", "Source (src tag)"],
   ["page", "Page"]
 ];
-const REQUIRED = ["name", "business", "business_type", "country", "city", "whatsapp", "sells_on_credit", "biggest_problem", "consent"];
+const REQUIRED = ["name", "business", "business_type", "country", "city", "whatsapp", "biggest_problem", "consent"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
