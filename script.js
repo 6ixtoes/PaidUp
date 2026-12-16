@@ -1,31 +1,24 @@
-// PaidUp waitlist page: links and tracking.
+// PaidUp waitlist page: links, sign-up form and tracking.
 // ------------------------------------------------------------------
-// EDIT THESE LINKS. Everything on the page reads them from here.
+// EDIT THESE. Everything on the page reads them from here.
 // ------------------------------------------------------------------
 const CONFIG = {
-  // Waitlist form. Paste a Tally form link, a Google Form link, or a WhatsApp chat link
-  // (e.g. https://wa.me/234XXXXXXXXXX?text=Add%20my%20business%20to%20the%20PaidUp%20waitlist).
-  // While this is empty, "Join the waitlist" buttons scroll to the join section.
-  WAITLIST_URL: "",
-
-  // Name of the hidden field in the form that should receive the ?src= tag.
-  // Tally: the hidden field's name, e.g. "source".
-  // Google Forms: the pre-filled entry id, e.g. "entry.123456789".
-  // WhatsApp links ignore this; the tag is added to the end of the message instead.
-  WAITLIST_SOURCE_FIELD: "source",
+  // Google Apps Script web app address that saves sign-ups to the Google Sheet.
+  // Set it up with google-apps-script/SETUP.md, then paste the address that ends in /exec.
+  SHEET_ENDPOINT: "",
 
   // Book a call.
   CALL_URL: "https://cal.com/greamhq/business-check",
 
   // Contact link for the footer and privacy notice: "mailto:you@example.com" or "https://wa.me/234XXXXXXXXXX".
   // While empty, the footer Contact link stays hidden.
-  CONTACT_URL: "",
+  CONTACT_URL: "mailto:greambusinesssolutions@gmail.com",
   // How the contact is shown in the privacy notice, e.g. "hello@example.com" or "+234 XXX XXX XXXX".
-  CONTACT_LABEL: ""
+  CONTACT_LABEL: "greambusinesssolutions@gmail.com"
 };
 
 (() => {
-  // 1. Source tag. A visit to /?src=wa-lagos remembers "wa-lagos" for this browser,
+  // 1. Source tag. A visit to /?src=wa-lagos remembers "wa-lagos" in this browser,
   //    so it is still known if the visitor reads the privacy notice first.
   const params = new URLSearchParams(location.search);
   const clean = v => (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 60);
@@ -35,45 +28,22 @@ const CONFIG = {
     else src = clean(localStorage.getItem("paidup_src"));
   } catch (e) { /* storage blocked: use the tag from this visit only */ }
 
-  const withSrc = (url, key) => {
-    if (!src) return url;
-    const u = new URL(url);
-    u.searchParams.set(key, src);
-    return u.toString();
-  };
-
-  const waitlistHref = () => {
-    const url = CONFIG.WAITLIST_URL.trim();
-    if (!url) return "";
-    const u = new URL(url);
-    if (/(^|\.)wa\.me$|whatsapp\.com$/.test(u.hostname)) {
-      if (src) u.searchParams.set("text", (u.searchParams.get("text") || "Add my business to the PaidUp waitlist") + " (ref: " + src + ")");
-      return u.toString();
-    }
-    return withSrc(url, CONFIG.WAITLIST_SOURCE_FIELD);
-  };
-
-  // cal.com keeps metadata[...] values on the booking, so you can see the channel in each booking.
-  const callHref = () => withSrc(CONFIG.CALL_URL, "metadata[src]");
-
   const track = (name) => {
     // Custom events show in Vercel Web Analytics on plans that include them; page views work on every plan.
     try { window.va && window.va("event", { name, data: { src: src || "direct" } }); } catch (e) {}
   };
 
-  const openInNewTab = (a, href) => { a.href = href; a.target = "_blank"; a.rel = "noopener"; };
-
-  const wait = waitlistHref();
-  document.querySelectorAll(".js-wait").forEach(a => {
-    if (wait) openInNewTab(a, wait);
-    a.addEventListener("click", () => track("waitlist_click"));
-  });
-
+  // 2. Book a call: cal.com keeps metadata[...] on each booking, so you can see the channel.
+  const call = new URL(CONFIG.CALL_URL);
+  if (src) call.searchParams.set("metadata[src]", src);
   document.querySelectorAll(".js-call").forEach(a => {
-    openInNewTab(a, callHref());
+    a.href = call.toString(); a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", () => track("book_call_click"));
   });
 
+  document.querySelectorAll(".js-wait").forEach(a => a.addEventListener("click", () => track("waitlist_button_click")));
+
+  // 3. Contact link.
   if (CONFIG.CONTACT_URL) {
     document.querySelectorAll(".js-contact").forEach(a => {
       a.href = CONFIG.CONTACT_URL;
@@ -82,4 +52,64 @@ const CONFIG = {
     });
     document.querySelectorAll(".js-contact-missing").forEach(el => { el.hidden = true; });
   }
+
+  // 4. Sign-up form -> Google Sheet.
+  const form = document.getElementById("signup");
+  if (!form) return;
+  const err = form.querySelector(".f-err");
+  const btn = form.querySelector("button[type=submit]");
+  form.elements.source.value = src || "direct";
+
+  const showError = (msg, el) => {
+    err.textContent = msg; err.hidden = false;
+    if (el) el.focus();
+  };
+
+  form.addEventListener("input", e => {
+    const box = e.target.closest("fieldset, .consent") || e.target;
+    box.classList.remove("bad");
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.hidden = true;
+    form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+
+    // Mark every missing or wrong answer, then focus the first one.
+    let first = null;
+    for (const el of form.querySelectorAll("input, select")) {
+      if (el.type === "hidden" || el.closest(".hp") || el.checkValidity()) continue;
+      (el.closest("fieldset") || el.closest(".consent") || el).classList.add("bad");
+      first = first || el;
+    }
+    if (first) {
+      const msg = first.name === "consent" ? "Please tick the box to agree we can contact you."
+        : first.name === "whatsapp" ? "Please enter your WhatsApp number with the country code, e.g. +234 803 000 0000."
+        : first.name === "email" ? "Please check your email address, or leave it empty."
+        : "Please fill in the parts marked in red.";
+      return showError(msg, first);
+    }
+
+    if (!CONFIG.SHEET_ENDPOINT) {
+      return showError("Sign-ups open very soon. Please book a call below and we'll add you ourselves.");
+    }
+
+    btn.disabled = true; btn.textContent = "Sending…";
+    const data = new URLSearchParams(new FormData(form));
+    data.set("page", location.origin + location.pathname);
+    try {
+      // Apps Script does not send CORS headers we can read, so the reply is opaque.
+      // A network failure still throws, which is the case we need to catch.
+      await fetch(CONFIG.SHEET_ENDPOINT, { method: "POST", mode: "no-cors", body: data });
+      track("waitlist_signup");
+      form.hidden = true;
+      const thanks = document.getElementById("thanks");
+      thanks.hidden = false;
+      const tf = document.getElementById("talk-first"); if (tf) tf.hidden = true;
+      thanks.focus();
+    } catch (x) {
+      btn.disabled = false; btn.textContent = "Join the waitlist";
+      showError("That didn't send. Please check your connection and try again.");
+    }
+  });
 })();

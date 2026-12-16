@@ -101,11 +101,57 @@
 <section id="join" class="join"><div class="w">
   <h2>Get your business on the PaidUp waitlist.</h2>
   <p>Waitlist members get early access, help moving their records into PaidUp, and a say in what we build next. Prefer to talk first? Book a short call and we’ll walk you through it.</p>
-  <div class="ctas">
-    <a class="btn btn-main js-wait" href="#join">Join the waitlist</a>
-    <a class="btn btn-line js-call" href="https://cal.com/greamhq/business-check">Book a 15-min call</a>
+  <form class="signup" id="signup" novalidate>
+    <div class="f-grid">
+      <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Business name<input name="business" autocomplete="organization" required maxlength="120"></label>
+      <label class="full">Type of business
+        <select name="business_type" required>
+          <option value="">Choose one</option>
+          <option>Grocery / provision store</option>
+          <option>Supermarket</option>
+          <option>Pharmacy</option>
+          <option>Wholesaler or distributor</option>
+          <option>Building materials</option>
+          <option>Phones and electronics</option>
+          <option>Fashion and beauty</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Country<input name="country" autocomplete="country-name" required maxlength="60"></label>
+      <label>City<input name="city" autocomplete="address-level2" required maxlength="60"></label>
+      <label>WhatsApp number <span class="hint">with country code, e.g. +234…</span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required pattern="\+?[0-9 ()-]{7,20}" maxlength="20"></label>
+      <label>Email <span class="hint">optional</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+    </div>
+    <fieldset>
+      <legend>Do customers buy from you on credit?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="sells_on_credit" value="Yes" required> Yes</label>
+        <label class="opt"><input type="radio" name="sells_on_credit" value="No"> No</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Biggest problem today</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="biggest_problem" value="Collecting money owed" required> Collecting money owed</label>
+        <label class="opt"><input type="radio" name="biggest_problem" value="Knowing who to give credit to"> Knowing who to give credit to</label>
+        <label class="opt"><input type="radio" name="biggest_problem" value="Tracking part-payments"> Tracking part-payments</label>
+        <label class="opt"><input type="radio" name="biggest_problem" value="Running out of stock"> Running out of stock</label>
+        <label class="opt"><input type="radio" name="biggest_problem" value="Keeping records"> Keeping records</label>
+      </div>
+    </fieldset>
+    <label class="consent"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that PaidUp may contact me about the waitlist by WhatsApp, phone or email. PaidUp will use my details only for this, never sell or share them, and delete them if I ask. See the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+    <input type="hidden" name="source">
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="f-err" role="alert" hidden></p>
+    <button class="btn btn-main" type="submit">Join the waitlist</button>
+  </form>
+  <div class="thanks" id="thanks" tabindex="-1" hidden>
+    <h3>You’re on the PaidUp waitlist.</h3>
+    <p>We’ll message you on WhatsApp when your spot opens. Want to talk sooner?</p>
+    <a class="btn btn-main js-call" href="https://cal.com/greamhq/business-check">Book a 15-min call</a>
   </div>
-  <p class="small">By joining you agree that PaidUp may contact you about the waitlist. We use your details only for that, never sell or share them, and delete them on request. <a href="/privacy">Privacy notice</a></p>
+  <p class="small" id="talk-first">Rather talk first? <a class="js-call" href="https://cal.com/greamhq/business-check">Book a 15-min call</a>.</p>
 </div></section>
 
 <section class="faq" aria-labelledby="faq-h"><div class="w">
