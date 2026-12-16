@@ -13,6 +13,7 @@ About 10 minutes. Do this while signed in to the **company Google account** (gre
 2. Delete what is in `Code.gs` and paste the whole of [`Code.gs`](./Code.gs) from this folder.
 3. Optional: put an email address between the quotes in `NOTIFY_EMAIL` to get an email for every sign-up.
 4. Click **Save** (the disk icon).
+5. In the function menu at the top, pick **testSignup** and press **Run**. Allow the permissions it asks for. A row marked TEST should appear in the **Waitlist** tab. Delete it.
 
 ## 3. Deploy it as a web app
 
@@ -42,3 +43,12 @@ Or send the address to Claude in the project thread and it will be added for you
 ## If you change the script later
 
 Use **Deploy → Manage deployments → (pencil) Edit → Version: New version → Deploy**. This keeps the same `/exec` address, so the website does not need changing.
+
+## No row appears? Check these in order
+
+1. **Open the `/exec` address in your browser.** You should see `{"ok":true,"service":"PaidUp waitlist",...}`.
+   - A Google sign-in page or "access denied" means **Who has access** is not **Anyone**. Fix it in **Deploy → Manage deployments → Edit**.
+   - "Script function not found: doGet" means the deployment is running old code: deploy a **New version** (below).
+2. **Run `testSignup` in the editor.** If it errors with "No sheet found", the script was made at script.google.com instead of from the sheet. Either open it from the sheet (Extensions → Apps Script) or paste the sheet's ID into `SHEET_ID`.
+3. **Deploy a new version after any code change.** Saving is not enough: **Deploy → Manage deployments → pencil → Version: New version → Deploy**. The `/exec` address stays the same.
+4. **Look at Executions** (clock icon on the left of the editor). Each sign-up shows as a `doPost` run; click a failed one to see the error.
