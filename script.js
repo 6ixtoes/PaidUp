@@ -5,7 +5,7 @@
 const CONFIG = {
   // Google Apps Script web app address that saves sign-ups to the Google Sheet.
   // Set it up with google-apps-script/SETUP.md, then paste the address that ends in /exec.
-  SHEET_ENDPOINT: "",
+  SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbwSG7m48yBOZi-GdVciiCe1dssLX8oeCHRhR7R3ok0BQUenE5oBwHXBg7G97ehS3_HV/exec",
 
   // Book a call.
   CALL_URL: "https://cal.com/greamhq/business-check",
