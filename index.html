@@ -105,7 +105,7 @@
     <div class="f-grid">
       <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Business name<input name="business" autocomplete="organization" required maxlength="120"></label>
-      <label class="full">Type of business
+      <label>Type of business
         <select name="business_type" required>
           <option value="">Choose one</option>
           <option>Grocery / provision store</option>
@@ -120,16 +120,16 @@
       </label>
       <label>Country<input name="country" autocomplete="country-name" required maxlength="60"></label>
       <label>City<input name="city" autocomplete="address-level2" required maxlength="60"></label>
-      <label>WhatsApp number <span class="hint">with country code, e.g. +234…</span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required pattern="\+?[0-9 ()-]{7,20}" maxlength="20"></label>
+      <label>WhatsApp number <span class="hint">with country code</span><input name="whatsapp" type="tel" placeholder="+234 803 000 0000" autocomplete="tel" inputmode="tel" required pattern="\+?[0-9 ()-]{7,20}" maxlength="20"></label>
       <label>Email <span class="hint">optional</span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+      <fieldset class="span2">
+        <legend>Do customers buy from you on credit?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="sells_on_credit" value="Yes" required> Yes</label>
+          <label class="opt"><input type="radio" name="sells_on_credit" value="No"> No</label>
+        </div>
+      </fieldset>
     </div>
-    <fieldset>
-      <legend>Do customers buy from you on credit?</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="sells_on_credit" value="Yes" required> Yes</label>
-        <label class="opt"><input type="radio" name="sells_on_credit" value="No"> No</label>
-      </div>
-    </fieldset>
     <fieldset>
       <legend>Biggest problem today</legend>
       <div class="opts">
