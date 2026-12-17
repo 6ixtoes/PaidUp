@@ -7,6 +7,9 @@ const CONFIG = {
   // Set it up with google-apps-script/SETUP.md, then paste the address that ends in /exec.
   SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbwSG7m48yBOZi-GdVciiCe1dssLX8oeCHRhR7R3ok0BQUenE5oBwHXBg7G97ehS3_HV/exec",
 
+  // Short link people share (Bitly). Used by the "Share on WhatsApp" buttons.
+  SHARE_URL: "https://bit.ly/Paidupng",
+
   // Book a call.
   CALL_URL: "https://cal.com/greamhq/business-check",
 
@@ -39,6 +42,14 @@ const CONFIG = {
   document.querySelectorAll(".js-call").forEach(a => {
     a.href = call.toString(); a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", () => track("book_call_click"));
+  });
+
+  // 2b. Share buttons: open WhatsApp with a short message and the Bitly link.
+  const shareText = "Have a look at PaidUp, an application that shows who owes your business and sends polite WhatsApp reminders. Join the waitlist: " + CONFIG.SHARE_URL;
+  document.querySelectorAll(".js-share").forEach(a => {
+    a.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+    a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => track("share_click"));
   });
 
   document.querySelectorAll(".js-wait").forEach(a => a.addEventListener("click", () => track("waitlist_button_click")));

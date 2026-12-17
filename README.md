@@ -34,6 +34,10 @@ The tag is remembered in the visitor's browser and passed on:
 
 ## Short link (Bitly)
 
+The official short link is **https://bit.ly/Paidupng**. It is set as `SHARE_URL` in `script.js` and used by the "Share on WhatsApp" buttons and the footer.
+
+To make more links:
+
 After the site is live on Vercel:
 
 1. Sign in at https://bitly.com with the company account and click **Create new → Link**.
