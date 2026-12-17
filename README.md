@@ -21,7 +21,7 @@ Plain HTML and CSS, no build step. Hosted on Vercel.
 Open `script.js` and edit the `CONFIG` block at the top:
 
 - `SHEET_ENDPOINT`: the Google Apps Script web app address that saves sign-ups to the Google Sheet. Set it up with [`google-apps-script/SETUP.md`](google-apps-script/SETUP.md). While empty, the form asks people to book a call instead.
-- `CALL_URL`: `https://cal.com/greamhq/business-check`
+- `CALL_URL`: `https://bit.ly/greamhqbusiness-check`
 - `CONTACT_URL` / `CONTACT_LABEL`: email (`mailto:…`) or WhatsApp (`https://wa.me/…`) for the footer and privacy notice.
 
 ## Tracking sign-ups by channel

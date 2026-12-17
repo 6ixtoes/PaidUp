@@ -11,7 +11,7 @@ const CONFIG = {
   SHARE_URL: "https://bit.ly/Paidupng",
 
   // Book a call.
-  CALL_URL: "https://cal.com/greamhq/business-check",
+  CALL_URL: "https://bit.ly/greamhqbusiness-check",
 
   // Contact link for the footer and privacy notice: "mailto:you@example.com" or "https://wa.me/234XXXXXXXXXX".
   // While empty, the footer Contact link stays hidden.
